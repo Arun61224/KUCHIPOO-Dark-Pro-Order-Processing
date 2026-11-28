@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19"><title>KUCHIPOO | Inventory Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">K</div><div><b>KUCHIPOO</b><small>INVENTORY INTELLIGENCE</small></div></div>
+  <div class="workspace"><span class="pulse"></span> Uniware workspace <span class="chev">⌄</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <a class="nav active" href="#overview"><span>◫</span> Overview</a>
+  <a class="nav" href="#sales"><span>⌁</span> Sales analytics</a>
+  <a class="nav" href="#inventory"><span>▤</span> Inventory</a>
+  <a class="nav" href="#order-processing"><span>▣</span> Order processing</a>
+  <a class="nav" href="#products"><span>◇</span> Product intelligence</a>
+  <a class="nav" href="#unmapped"><span>⚑</span> Unmapped SKUs <em id="unmapped-nav-count">0</em></a>
+  <a class="nav" href="#uniware-export"><span>↻</span> Sync centre</a>
+  <div class="side-bottom"><div class="sync-card"><div class="sync-title"><span class="pulse"></span> LIVE CONNECTION</div><b id="connection">Checking setup…</b><small id="connection-detail">Secure server-side connection</small></div><div class="user"><div class="avatar">VK</div><div><b>Vardhman Wool Store</b><small>Admin workspace</small></div><span>•••</span></div></div>
+</aside>
+<main class="main" id="overview">
+<header class="topbar"><div><div class="crumb">KUCHIPOO <span>/</span> BUSINESS INTELLIGENCE</div><h1>Inventory & Sales Overview</h1><p class="sub">One view of stock, invoiced sales, channels and product performance.</p></div><div class="top-actions"><div class="range-pill"><span class="live-dot"></span> Rolling 6 months</div><button class="refresh" id="refresh">↻ &nbsp; Refresh data</button><div class="avatar top-avatar">VK</div></div></header>
+<div class="notice"><div class="notice-icon">✓</div><div><b>Rolling data window enabled</b><p>Six calendar months retained · Current month daily · Closed months consolidated on the 1st.</p></div><span class="notice-tag">AUTO-ROLLING</span></div>
+<section class="connection-test panel" aria-live="polite"><div><h2>Uniware API connection</h2><p id="test-detail">Secure connection status and export sync.</p></div><div class="connection-test-actions"><span id="test-result" class="tag muted">NOT TESTED</span><button class="refresh" id="test-connection" type="button">Test connection</button></div></section>
+<section class="kpis">
+ <article class="kpi"><div class="kpi-head">TOTAL ARTICLES <span>◇</span></div><strong id="articles">—</strong><small>Unique mapped article numbers</small></article>
+ <article class="kpi"><div class="kpi-head">UNIWARE INVENTORY <span>▤</span></div><strong id="stock">—</strong><small>Inventory Snapshot quantity</small></article>
+ <article class="kpi"><div class="kpi-head">INVOICED UNITS <span>↗</span></div><strong id="units">—</strong><small>Rolling 6-month window</small></article>
+ <article class="kpi"><div class="kpi-head">ACTIVE CHANNELS <span>◫</span></div><strong id="channels">—</strong><small>Original Uniware channel names</small></article>
+</section>
+<section class="grid two">
+ <article class="panel" id="sales"><div class="panel-head"><div><h2>Sales performance</h2><p>Current month by day · Previous months consolidated by month</p></div><span class="tag live-tag">6 MONTHS</span></div><div id="sales-trend" class="chart-bars"><div class="chart-empty">Sales data will appear after first sync.</div></div></article>
+ <article class="panel" id="channels"><div class="panel-head"><div><h2>Channel performance</h2><p>Invoiced units by exact Uniware channel</p></div><span class="tag muted">CHANNEL MIX</span></div><div id="channel-breakdown" class="channel-list"><div class="chart-empty">Channel breakdown will appear after sync.</div></div></article>
+</section>
+<section class="panel table-panel"><div class="panel-head"><div><h2>Product performance</h2><p>SKU sales enriched with Article, Age and Vendor master data</p></div><div class="filter-row"><select id="sales-channel-filter"><option value="">All channels</option></select><select id="sales-age-filter"><option value="">All ages</option></select></div></div><div class="table-wrap"><table><thead><tr><th>SKU CODE</th><th>ARTICLE NUMBER</th><th>ARTICLE NAME</th><th>AGE</th><th>VENDOR</th><th>CHANNELS</th><th class="right">INVOICED UNITS</th></tr></thead><tbody id="sales-body"><tr><td colspan="7" class="empty-cell">Sales will appear after first completed export.</td></tr></tbody></table></div></section>
+<section class="panel table-panel" id="inventory"><div class="panel-head"><div><h2>Inventory intelligence</h2><p>SKU-level stock enriched from Product Master · exact SKU matching</p></div><div class="filter-row"><input id="search" placeholder="Search SKU, article, vendor…"><select id="inventory-age-filter"><option value="">All ages</option></select><button class="outline" id="export">Export CSV ↓</button></div></div><div class="table-wrap"><table><thead><tr><th>SKU CODE</th><th>ARTICLE NUMBER</th><th>ARTICLE NAME</th><th>AGE</th><th>VENDOR</th><th class="right">UNIWARE INVENTORY</th><th>MAPPING</th></tr></thead><tbody id="inventory-body"><tr><td colspan="7" class="empty-cell">Inventory will load after Uniware sync.</td></tr></tbody></table></div></section>
+<section class="panel order-panel" id="order-processing">
+ <div class="panel-head"><div><h2>Order processing</h2><p>Live Uniware shipments · fetch by shipment status · generate invoice and label only when you confirm.</p></div><button class="refresh" id="load-orders" type="button">↻ Load orders</button></div>
+ <div class="order-summary" id="order-summary"><span class="tag muted">NOT LOADED</span><span>Load shipments from Uniware to begin.</span></div>
+ <div class="order-tabs" id="order-tabs"><button class="order-tab active" data-status="CREATED">New / Created <b id="count-created">0</b></button><button class="order-tab" data-status="PACKED">Packed <b id="count-packed">0</b></button><button class="order-tab" data-status="READY_TO_SHIP">Ready to Ship <b id="count-ready">0</b></button></div>
+ <div class="table-wrap"><table><thead><tr><th>ORDER CODE</th><th>SHIPPING PACKAGE</th><th>CHANNEL</th><th>SKU / ITEMS</th><th>STATUS</th><th>AWB</th><th>ACTION</th></tr></thead><tbody id="orders-body"><tr><td colspan="7" class="empty-cell">Click Load orders to fetch shipments from Uniware.</td></tr></tbody></table></div>
+ <div class="order-foot" id="order-message">Safety: creating invoice/label changes the shipment status in Uniware. Each action requires confirmation.</div>
+</section>
+<section class="panel table-panel" id="products"><div class="panel-head"><div><h2>Product master</h2><p>Google Sheet mapping · Article Number + Article Name + Age + Vendor</p></div><span class="tag muted" id="master-status">CONNECTING…</span></div><div class="master-stats" id="master-stats"><span>Master rows <b id="master-count">—</b></span><span>Mapped SKUs <b id="mapped-count">—</b></span><span>Unmapped inventory SKUs <b id="unmapped-count">—</b></span><span>Duplicate master SKUs <b id="duplicate-count">—</b></span></div></section>
+<section class="panel table-panel" id="unmapped"><div class="panel-head"><div><h2>Unmapped SKUs</h2><p>Inventory or sales SKU not found in Product Master. These are never silently removed.</p></div><button class="outline" id="export-unmapped">Export unmapped CSV ↓</button></div><div class="table-wrap"><table><thead><tr><th>SKU CODE</th><th>SOURCE</th><th>UNIWARE INVENTORY</th><th>INVOICED UNITS</th><th>STATUS</th></tr></thead><tbody id="unmapped-body"><tr><td colspan="5" class="empty-cell">No unmapped SKUs detected yet.</td></tr></tbody></table></div></section>
+<section class="panel export-panel" id="uniware-export"><div class="panel-head"><div><h2>Uniware sync centre</h2><p>Run stock and invoiced sales exports. CSV is downloaded and processed server-side.</p></div><span class="tag muted">SECURE BACKEND</span></div>
+ <div class="export-block"><div><h3>1. Inventory Snapshot</h3><p>Direct API · Exact Product Master SKU list</p></div><button class="refresh" id="create-inventory-export" type="button">Sync inventory now</button></div>
+ <div class="export-block sales-block"><div><h3>2. Sale Orders</h3><p>Internal columns: invoiceCreated · skuCode · channel · invoicedOn</p></div><div class="sales-controls"><label>Start date<input id="sales-start" type="date"></label><label>End date<input id="sales-end" type="date"></label><button class="refresh" id="create-sales-export" type="button">Sync sales</button></div></div>
+ <div class="export-block status-block"><div><h3>3. Check export status</h3><p>Paste Job Code only if you need to resume a previous job.</p></div><div class="status-controls"><input id="status-job-code" type="text" placeholder="Uniware Job Code"><button class="outline" id="check-export-status" type="button">Check status</button></div></div>
+ <div class="export-output" id="export-output" aria-live="polite">Ready. Exports are polled every 15 seconds for up to 20 minutes.</div>
+ <p class="export-note">Sales are deduplicated by SKU + invoice date + channel. Re-importing a date replaces that date's previous snapshot. The rolling window keeps the current month and previous five months.</p>
+</section>
+<footer>© 2026 KUCHIPOO · Inventory Intelligence <span>Uniware credentials remain server-side</span></footer>
+</main></div>
+<script src="/app.js"></script>
+</body></html>
